@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Year After Year — First Version (v1)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f3f6fb;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .meta {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 28px;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 44px 24px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .card-word {
+      font-size: 30px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .card-hint {
+      font-size: 15px;
+      color: #475569;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    button.btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn.secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .counter {
+      text-align: center;
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+    .question {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .option {
+      text-align: left;
+      padding: 12px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .option:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+    .option.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+      font-weight: 600;
+    }
+    .option.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    .feedback {
+      min-height: 24px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .result-box {
+      text-align: center;
+      padding: 24px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .result-score {
+      font-size: 32px;
+      font-weight: 700;
+      color: #2563eb;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="meta">Spotlight 5 · Module 7 · CEFR A1 · Version 01 (First Prototype)</p>
+      <h1>Year After Year</h1>
+      <p>Seasons, months and weather vocabulary trainer</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('flashcards', this)">Flashcards</button>
+      <button class="tab-btn" onclick="showTab('quiz', this)">Quiz</button>
+    </div>
+
+    <section id="flashcards" class="panel active">
+      <p class="counter" id="cardCounter">Card 1 of 8</p>
+      <div class="card" id="flashcard" onclick="flipCard()">
+        <div class="card-word" id="cardMain">Winter</div>
+        <div class="card-hint" id="cardSub">Click to see translation</div>
+      </div>
+      <div class="controls">
+        <button class="btn secondary" onclick="prevCard()">Previous</button>
+        <button class="btn" onclick="flipCard()">Flip</button>
+        <button class="btn secondary" onclick="nextCard()">Next</button>
+      </div>
+    </section>
+
+    <section id="quiz" class="panel">
+      <div id="quizBody">
+        <p class="counter" id="quizCounter">Question 1 of 8</p>
+        <div class="question" id="quizQuestion"></div>
+        <div class="options" id="quizOptions"></div>
+        <div class="feedback" id="quizFeedback"></div>
+        <button class="btn" id="nextQuestionBtn" onclick="nextQuestion()" style="display:none;">Next question</button>
+      </div>
+      <div id="quizResult" class="result-box" style="display:none;">
+        <h2>Quiz finished!</h2>
+        <div class="result-score" id="scoreText">0 / 8</div>
+        <button class="btn" onclick="restartQuiz()">Try again</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const cards = [
+      { en: "Winter", ru: "зима", ex: "It is cold and snowy in winter." },
+      { en: "Spring", ru: "весна", ex: "Flowers bloom in spring." },
+      { en: "Summer", ru: "лето", ex: "It is hot and sunny in summer." },
+      { en: "Autumn", ru: "осень", ex: "Leaves fall in autumn." },
+      { en: "Sunny", ru: "солнечно", ex: "It is sunny today." },
+      { en: "Rainy", ru: "дождливо", ex: "Take an umbrella. It is rainy." },
+      { en: "Snowy", ru: "снежно", ex: "We can ski on a snowy day." },
+      { en: "Windy", ru: "ветрено", ex: "It is windy. Let's fly a kite!" }
+    ];
+
+    const questions = [
+      { q: "Which season comes after winter?", opts: ["Autumn", "Spring", "Summer"], ans: 1 },
+      { q: "It is very hot and sunny in ...", opts: ["summer", "winter", "autumn"], ans: 0 },
+      { q: "What is the weather like when you need an umbrella?", opts: ["Sunny", "Snowy", "Rainy"], ans: 2 },
+      { q: "Which month is in winter?", opts: ["July", "January", "May"], ans: 1 },
+      { q: "We rake leaves in ...", opts: ["autumn", "spring", "summer"], ans: 0 },
+      { q: "Which word means 'ветрено'?", opts: ["Cloudy", "Windy", "Foggy"], ans: 1 },
+      { q: "Children make a snowman when it is ...", opts: ["hot", "rainy", "snowy"], ans: 2 },
+      { q: "How many months are there in a year?", opts: ["10", "12", "14"], ans: 1 }
+    ];
+
+    let cardIndex = 0;
+    let isFlipped = false;
+    let qIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderCard() {
+      const c = cards[cardIndex];
+      document.getElementById('cardCounter').textContent = `Card ${cardIndex + 1} of ${cards.length}`;
+      if (!isFlipped) {
+        document.getElementById('cardMain').textContent = c.en;
+        document.getElementById('cardSub').textContent = "Click to see translation";
+      } else {
+        document.getElementById('cardMain').textContent = c.ru;
+        document.getElementById('cardSub').textContent = c.ex;
+      }
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      renderCard();
+    }
+
+    function prevCard() {
+      cardIndex = (cardIndex - 1 + cards.length) % cards.length;
+      isFlipped = false;
+      renderCard();
+    }
+
+    function nextCard() {
+      cardIndex = (cardIndex + 1) % cards.length;
+      isFlipped = false;
+      renderCard();
+    }
+
+    function renderQuestion() {
+      const q = questions[qIndex];
+      answered = false;
+      document.getElementById('quizCounter').textContent = `Question ${qIndex + 1} of ${questions.length}`;
+      document.getElementById('quizQuestion').textContent = q.q;
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('nextQuestionBtn').style.display = 'none';
+
+      const container = document.getElementById('quizOptions');
+      container.innerHTML = '';
+      q.opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'option';
+        b.textContent = opt;
+        b.onclick = () => selectAnswer(i, b);
+        container.appendChild(b);
+      });
+    }
+
+    function selectAnswer(index, btn) {
+      if (answered) return;
+      answered = true;
+      const q = questions[qIndex];
+      const buttons = document.querySelectorAll('.option');
+      buttons.forEach(b => b.disabled = true);
+      if (index === q.ans) {
+        btn.classList.add('correct');
+        score++;
+        document.getElementById('quizFeedback').textContent = "Correct!";
+      } else {
+        btn.classList.add('wrong');
+        buttons[q.ans].classList.add('correct');
+        document.getElementById('quizFeedback').textContent = "Incorrect. Correct answer: " + q.opts[q.ans];
+      }
+      document.getElementById('nextQuestionBtn').style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+      qIndex++;
+      if (qIndex < questions.length) {
+        renderQuestion();
+      } else {
+        document.getElementById('quizBody').style.display = 'none';
+        document.getElementById('quizResult').style.display = 'block';
+        document.getElementById('scoreText').textContent = `${score} / ${questions.length}`;
+      }
+    }
+
+    function restartQuiz() {
+      qIndex = 0;
+      score = 0;
+      document.getElementById('quizBody').style.display = 'block';
+      document.getElementById('quizResult').style.display = 'none';
+      renderQuestion();
+    }
+
+    renderCard();
+    renderQuestion();
+  </script>
+</body>
+</html>
