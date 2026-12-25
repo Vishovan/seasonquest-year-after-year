@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Отчёт Vibe Coding — SeasonQuest: Year After Year (Spotlight 5)</title>
+  <style>
+    :root {
+      --ink: #142033;
+      --muted: #4b5b73;
+      --line: #cfd9e6;
+      --head-bg: #1e3a5f;
+      --soft: #f4f7fb;
+      --accent: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: #f3f6fa;
+      line-height: 1.5;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 36px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(20, 32, 51, 0.08);
+    }
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+    .print-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    h1 {
+      font-size: 26px;
+      margin: 0 0 6px;
+      color: #0f172a;
+    }
+    .meta {
+      font-size: 14px;
+      color: var(--muted);
+      border-bottom: 2px solid var(--head-bg);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-size: 19px;
+      color: var(--head-bg);
+      margin: 26px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    h3 {
+      font-size: 15px;
+      margin: 16px 0 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: var(--head-bg);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafcfe; }
+    .prompt-box {
+      background: var(--soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 15px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      margin: 8px 0 14px;
+    }
+    .badge-ok { color: #047857; font-weight: 700; }
+    .badge-no { color: #b91c1c; font-weight: 700; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; padding: 0; max-width: 100%; }
+      .toolbar { display: none; }
+      h2 { break-after: avoid; }
+      table, .prompt-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="toolbar">
+      <button class="print-btn" onclick="window.print()">Сохранить в PDF / Печать</button>
+    </div>
+
+    <h1>Отчёт по проекту Vibe Coding: «SeasonQuest — Year After Year»</h1>
+    <div class="meta">
+      <strong>Дисциплина:</strong> Современные цифровые инструменты в преподавании английского языка<br>
+      <strong>Учебник и тема:</strong> Spotlight 5, Module 7 — <em>Year After Year</em> (времена года, 12 месяцев, погода, активности, Present Simple vs. Present Continuous, предлоги <code>in/on</code>)<br>
+      <strong>Класс / уровень:</strong> 5 класс (10–11 лет), CEFR A1–A2<br>
+      <strong>Комплект файлов:</strong> <code>01_first_version.html</code>, <code>02_improved_version.html</code>, <code>03_final_project.html</code>, <code>report.html</code>
+    </div>
+
+    <h2>1. Параметры Задания 5 (Создание образовательной игры)</h2>
+    <table>
+      <tr><th style="width:28%;">Параметр</th><th>Решение</th></tr>
+      <tr><td>Тип игры</td><td>Комбинированный интерактивный тренажёр и мини-квест: Flashcards 3D, Smart Quiz (Solo / 2-Team Battle), Match Race («Найди пару»), Write &amp; Spell (Gap-fill + правописание), 3-этапный Season Escape (Month Compass, Grammar Detective, Forecast &amp; Speaking Challenge).</td></tr>
+      <tr><td>Образовательные параметры</td><td>Spotlight 5, Module 7 <em>Year After Year</em>; 5 класс (10–11 лет); предмет — английский язык; язык инструкций — английский; цель — закрепить лексику и грамматику раздела (времена года, месяцы, погода, активности, <code>in/on</code>, Present Simple vs. Present Continuous).</td></tr>
+      <tr><td>Механика</td><td>Solo и командный режим (2-Team Battle: <em>Team Frost</em> vs <em>Team Sun</em>); уровни Core (A1) и Challenge (A2); опциональный таймер (Off / 15s / 25s и 45s для устного ответа); система XP, серий (streak), 6 значков и личного рекорда времени.</td></tr>
+      <tr><td>Оформление</td><td>Светлая контрастная тема с динамической сменой цветовой палитры под время года (All / Winter / Spring / Summer / Autumn), системные шрифты, встроенные SVG-иконки, без внешних зависимостей.</td></tr>
+      <tr><td>Формат</td><td>Три автономных офлайн-файла <code>.html</code>, работающих без интернета при открытии в любом браузере.</td></tr>
+    </table>
+
+    <h2>2. Промпт для <code>01_first_version.html</code> (Практическая работа № 1)</h2>
+    <table>
+      <tr><th style="width:24%;">Компонент</th><th>Что указано в промпте</th></tr>
+      <tr><td>Роль</td><td>Опытный учитель английского языка, методист и веб-разработчик</td></tr>
+      <tr><td>Цель</td><td>Научить учащихся 5 класса соотносить базовые слова по теме <em>Year After Year</em> с переводом и выбирать верный вариант в контексте</td></tr>
+      <tr><td>Аудитория</td><td>5 класс (10–11 лет), уровень CEFR A1</td></tr>
+      <tr><td>Содержание</td><td>8 карточек (4 сезона + 4 слова о погоде) и 8 вопросов квиза с 3 вариантами ответа</td></tr>
+      <tr><td>Функции</td><td>Переворот карточек, Previous/Next, проверка ответа, итоговый балл, Try again</td></tr>
+      <tr><td>Дизайн</td><td>Светлый читабельный интерфейс, крупные кнопки, карточка по центру</td></tr>
+      <tr><td>Ограничения</td><td>Корректный английский, без внешних библиотек, CDN и сбора данных</td></tr>
+      <tr><td>Результат</td><td>Один полный HTML-файл со встроенными CSS и JavaScript</td></tr>
+    </table>
+
+    <div class="prompt-box">Ты — опытный учитель английского языка, методист и веб-разработчик. Создай автономный интерактивный HTML-ресурс для учеников 5 класса (CEFR A1) по теме «Year After Year» (Spotlight 5, Module 7). Цель: помочь учащимся запомнить 8 базовых слов о временах года и погоде (winter, spring, summer, autumn, sunny, rainy, snowy, windy) и проверить их в простом контексте. Добавь две вкладки: Flashcards (8 карточек с переворотом, русским переводом и примером предложения) и Quiz (8 вопросов с 3 вариантами ответа, подсветкой правильного/неправильного варианта, итоговым баллом и кнопкой Try again). Все учебные инструкции — на английском. Не используй внешние библиотеки, CDN и сбор персональных данных. Верни один полный HTML-файл со встроенными CSS и JavaScript, который работает офлайн.</div>
+
+    <h3>Зафиксируйте результаты (Практическая работа № 1)</h3>
+    <table>
+      <tr><th style="width:38%;">Вопрос</th><th>Ответ</th></tr>
+      <tr><td>Какой ИИ-сервис использован?</td><td>Google Antigravity (агентная среда с итеративной проверкой кода)</td></tr>
+      <tr><td>Удалось ли запустить файл с первой попытки?</td><td>Да, открывается двойным кликом в браузере без интернета и ошибок.</td></tr>
+      <tr><td>Какие функции реализованы?</td><td>Переворот карточек, навигация Previous/Next, квиз на 8 вопросов, подсчёт баллов, кнопка Try again.</td></tr>
+      <tr><td>Какие ошибки или ограничения обнаружены?</td><td>Нет объяснений к ошибкам в квизе, нет дифференциации A1/A2, нет заданий на соответствие и контекст, нет управления с клавиатуры.</td></tr>
+      <tr><td>Соответствует ли ресурс заявленной учебной цели? Почему?</td><td>Частично: проверяет базовую лексику, но не даёт содержательной обратной связи и грамматической практики по Spotlight 5.</td></tr>
+    </table>
+
+    <h2>3. Уточняющие промпты для <code>02_improved_version.html</code> (Практическая работа № 2)</h2>
+    <table>
+      <tr><th style="width:22%;">Направление</th><th>Уточняющий промпт</th></tr>
+      <tr><td>Методика</td><td>«Добавь краткие и понятные для уровня A1–A2 объяснения после каждого ответа в квизе (и при верном, и при неверном выборе), чтобы ученик понимал, почему вариант правильный.»</td></tr>
+      <tr><td>Дифференциация</td><td>«Добавь переключатель сложности Core (A1) / Challenge (A2). В режиме Challenge включи 8 вопросов по грамматике Spotlight 5 Module 7: Present Simple vs. Present Continuous и предлоги времени in/on.»</td></tr>
+      <tr><td>Техническая надёжность</td><td>«Добавь вкладки Matching (6 пар слово ↔ определение со счётчиком попыток) и Gap-fill (5 предложений с проверкой пустых пропусков). Убедись, что кнопка Try again полностью сбрасывает счёт, индекс вопроса и флаг завершения.»</td></tr>
+      <tr><td>Доступность</td><td>«Сделай адаптивную вёрстку для телефона, видимый фокус :focus-visible, учти prefers-reduced-motion и добавь горячие клавиши: Space (переворот), стрелки (навигация по карточкам), 1–3 и Enter (ответы в квизе).»</td></tr>
+    </table>
+
+    <h2>4. Полный промпт для <code>03_final_project.html</code> (Практическая работа № 3)</h2>
+    <div class="prompt-box">Ты — ведущий методист по английскому языку (ELT), продуктовый дизайнер и senior frontend-разработчик. Создай автономный образовательный веб-комплекс «SeasonQuest: Year After Year» по учебнику Spotlight 5 (Module 7, CEFR A1–A2) в одном HTML-файле без внешних библиотек, CDN, Google Fonts и сбора персональных данных.
+
+Содержание:
+- 20 лексических карточек (времена года, погода, активности) с транскрипцией, переводом, простым определением и примером; интерактивная сетка 12 месяцев с правилом предлога in + month.
+- Квиз: Core (A1, 10 вопросов) и Challenge (A2, 10 вопросов: Present Simple vs. Present Continuous, in/on), плюс режим Mixed.
+- Matching: 2 набора по 6 пар (Word ↔ Meaning и Activity ↔ Season).
+- Write &amp; Spell: 8 предложений Gap-fill с банком слов и 8 слов Spell Check с подсказками по буквам.
+- 3-этапный мини-квест Season Escape: (1) Month Compass — сортировка 12 месяцев по 4 сезонам; (2) Grammar Detective — исправление 5 ошибок с объяснениями; (3) Forecast &amp; Speaking Studio — 4 прогноза погоды и устное задание с таймером 45 сек, опорными фразами, образцом ответа и чек-листом самопроверки.
+
+Функции и доступность:
+- 3D-переворот карточек, направления En→Ru / Ru→En / Def→Word, фильтры, избранное, «Know it!» / «Practice again», перемешивание.
+- Озвучивание через встроенный Web Speech API (en-GB, 1.0x и 0.72x) с безопасным fallback.
+- Режимы квиза Solo и 2-Team Battle (Team Frost vs Team Sun), опциональный таймер (Off / 15s / 25s), объяснение каждого ответа, экран разбора ошибок.
+- Локальный прогресс в localStorage (XP, streak, 6 значков, лучший результат Match Race, список сложных слов) и кнопка сброса.
+- Режим учителя (Teacher Mode) с планом урока на 15–20 минут и поддержкой печати.
+- Динамическое переключение сезонной палитры (All / Winter / Spring / Summer / Autumn), мобильная адаптация, управление с клавиатуры (Space, стрелки, 1–4, Enter), видимый :focus-visible, prefers-reduced-motion. Все учебные инструкции — на английском.</div>
+
+    <h2>5. Чек-лист качества (До / После)</h2>
+    <table>
+      <tr><th>Критерий проверки</th><th style="width:18%;">До (v1)</th><th style="width:26%;">После (v2 / v3)</th></tr>
+      <tr><td>Ресурс открывается из локального HTML-файла без интернета.</td><td class="badge-ok">да</td><td class="badge-ok">да</td></tr>
+      <tr><td>Все кнопки работают; ресурс можно пройти повторно.</td><td class="badge-ok">да</td><td class="badge-ok">да (+ полный сброс)</td></tr>
+      <tr><td>Проверка ответа и подсчёт баллов корректны.</td><td class="badge-ok">да</td><td class="badge-ok">да</td></tr>
+      <tr><td>Английские формулировки и ключи ответов правильны.</td><td class="badge-ok">да</td><td class="badge-ok">да</td></tr>
+      <tr><td>Содержание соответствует возрасту, уровню CEFR и цели.</td><td class="badge-ok">да</td><td class="badge-ok">да (A1 + A2)</td></tr>
+      <tr><td>Инструкции понятны без дополнительных объяснений.</td><td class="badge-ok">да</td><td class="badge-ok">да</td></tr>
+      <tr><td>Обратная связь помогает понять ошибку или оценить свой ответ.</td><td class="badge-no">нет</td><td class="badge-ok">да (объяснения + рубрика)</td></tr>
+      <tr><td>Текст читается на узком экране; управление доступно с клавиатуры.</td><td class="badge-no">нет</td><td class="badge-ok">да</td></tr>
+      <tr><td>Нет сбора данных, ненужных запросов к сети или внешних ссылок.</td><td class="badge-ok">да</td><td class="badge-ok">да (0 внешних URL)</td></tr>
+      <tr><td>Ресурс не теряет работоспособность при неверном или пустом вводе.</td><td>н/п</td><td class="badge-ok">да (валидация полей)</td></tr>
+    </table>
+
+    <h2>6. Методический паспорт ресурса</h2>
+    <table>
+      <tr><th style="width:32%;">Параметр</th><th>Ответ студента</th></tr>
+      <tr><td>Название цифрового ресурса</td><td>SeasonQuest: Year After Year</td></tr>
+      <tr><td>Тема урока</td><td>Spotlight 5, Module 7 — <em>Year After Year</em> (времена года, месяцы, погода, активности, Present Simple vs. Present Continuous, предлоги <code>in/on</code>)</td></tr>
+      <tr><td>Возраст / класс, уровень CEFR</td><td>10–11 лет, 5 класс, CEFR A1–A2</td></tr>
+      <tr><td>Образовательная цель</td><td>Автоматизировать узнавание, произношение и контекстное употребление лексики о временах года, месяцах и погоде, а также разграничить Present Simple и Present Continuous.</td></tr>
+      <tr><td>Формируемый навык / умение</td><td>Vocabulary, Grammar (<code>in/on</code>, Present Simple vs. Continuous), Spelling, Listening (Web Speech API), Speaking (монолог с опорой).</td></tr>
+      <tr><td>Планируемый измеримый результат</td><td>Учащийся верно распределяет 12 месяцев по 4 сезонам, набирает не менее 80% в Smart Quiz и Gap-fill, исправляет 5 ошибок в Grammar Detective и составляет устное высказывание по 3 критериям самопроверки.</td></tr>
+      <tr><td>Этап урока</td><td>Warm-up, Practice, Consolidation, Formative Assessment.</td></tr>
+      <tr><td>Продолжительность использования</td><td>15–20 минут на уроке или 10–15 минут дома.</td></tr>
+      <tr><td>Форма работы</td><td>Индивидуальная, парная (Speaking Challenge, Match Race), групповая / фронтальная (2-Team Battle на доске).</td></tr>
+      <tr><td>ИИ-сервис разработки</td><td>Google Antigravity (итеративный цикл Vibe Coding: 01 → 02 → 03).</td></tr>
+      <tr><td>Инструкция учителю</td><td>Во вкладке <em>Progress → Teacher Mode</em> встроен сценарий урока. На доске можно начать с сетки 12 месяцев, провести <em>2-Team Battle</em>, затем дать <em>Challenge (A2)</em> для сильных учеников и <em>Speaking Challenge</em> в парах.</td></tr>
+      <tr><td>Ограничения и адаптация</td><td>Озвучивание (<code>Web Speech API</code>) зависит от голосов браузера/ОС (при отсутствии выводится аккуратное уведомление). Прогресс хранится локально в <code>localStorage</code>. При отсутствии проектора ресурс открывается на телефонах или распечатывается из Teacher Mode.</td></tr>
+    </table>
+  </div>
+</body>
+</html>
